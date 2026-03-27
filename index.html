@@ -1,783 +1,3 @@
-
-NiL
-/
-je cherche une ref de puce NFC sur Aliexpress qui fonctionne bien et que je peux paramétrer facilement pour renvoyer vers une page web
-
-18 mars
-
-Identifié demande de composant NFC configurable
-Identifié demande de composant NFC configurable
-Pour rediriger vers une URL, les puces NFC les plus fiables et faciles à configurer sont les NTAG213, NTAG215 et NTAG216 — c'est la référence standard du marché, compatible avec pratiquement tous les smartphones (Android et iPhone depuis iOS 13).
-
-Quelle référence choisir ?
-Puce	Capacité	Usage
-NTAG213	144 octets	Amplement suffisant pour une URL
-NTAG215	504 octets	Si tu veux stocker plus de données
-NTAG216	888 octets	Idem, usage avancé
-Pour simplement renvoyer vers une page web, le NTAG213 suffit largement.
-
-Ce qu'il faut chercher sur Aliexpress
-Tape : NTAG213 NFC sticker ou NTAG213 NFC tag
-
-Vendeurs fiables avec beaucoup de commandes :
-
-Cherche des boutiques avec 4.7+ étoiles et plus de 1000 commandes sur le produit
-Les formats disponibles : stickers autocollants (les plus pratiques), cartes au format carte de crédit, ou disques rigides
-Prix indicatif : une dizaine d'euros pour un lot de 10–50 pièces.
-
-Comment les programmer
-L'appli la plus simple : NFC Tools (Android/iOS, gratuite)
-
-Ouvre l'appli → Écrire → Ajouter un enregistrement → URL
-Tape ton lien
-Approche ton téléphone de la puce → Écrire
-C'est tout. Tu peux aussi les verrouiller en écriture depuis l'appli si tu ne veux pas qu'elles soient réécrites.
-
-Tu veux les utiliser pour quoi ? (vitrine du studio, carte de visite, installation pour Universal Sucker...) Je peux t'orienter sur le format le plus adapté.
-
-j'ai reçu des NTAG215, je souhaite apprendre à les configurer. Pour commencer une simple ouverture de page web
-
-26 mars
-
-Orchestrated guide pour configurer tags NFC simplement
-Orchestrated guide pour configurer tags NFC simplement
-Parfait, le NTAG215 est encore plus confortable que le 213 pour ça. Voici comment faire :
-
-Ce qu'il te faut
-Ton téléphone (Android ou iPhone)
-L'appli NFC Tools (gratuite, dispo sur les deux plateformes)
-Ta puce NTAG215
-Étapes
-1. Ouvre NFC Tools → onglet "Écrire"
-
-2. Appuie sur "Ajouter un enregistrement"
-
-3. Choisis "URL / URI"
-
-4. Tape ton URL (ex: https://monsite.com) — NFC Tools compresse automatiquement le préfixe https:// pour économiser de l'espace.
-
-5. Appuie sur "Écrire" en bas de l'écran
-
-6. Approche ton téléphone de la puce quand il te le demande — Maintiens-le 1-2 secondes, tu auras une confirmation sonore/visuelle.
-
-Tester
-Retire l'appli de l'écran et approche simplement ton téléphone de la puce — il doit proposer d'ouvrir le lien directement, sans aucune appli tierce.
-
-Optionnel : verrouiller la puce
-Si tu ne veux pas qu'elle soit réécrite accidentellement : NFC Tools → onglet "Autres" → "Configurer la puce" → "Protéger en écriture"
-
-⚠️ C'est irréversible, donc attends d'être sûr de ton URL avant de faire ça.
-
-Tu veux qu'on aille plus loin ensuite ? (plusieurs types de contenu sur une même puce, déclenchements conditionnels, intégration avec Tasker sur Android, etc.)
-
-est ce qu'il est possible de parametrer plusieurs puces en même temps ?
-
-26 mars
-
-Évalué les limites techniques et solutions alternatives
-Évalué les limites techniques et solutions alternatives
-Pas simultanément — le NFC est un protocole une puce à la fois par conception physique (le champ radio ne peut cibler qu'une seule puce à la portée immédiate).
-
-Mais tu peux accélérer le processus en série :
-
-Option 1 — NFC Tools Pro (la plus simple)
-La version payante (~4€) a une fonction "Écriture répétée" : tu prépares ton enregistrement une fois, tu appuies sur Écrire, et ensuite tu passes les puces les unes après les autres sans revalider à chaque fois. Très pratique pour un lot.
-
-Option 2 — NFC TagWriter by NXP (gratuite)
-L'appli officielle de NXP (le fabricant des puces NTAG) a une fonction "Write tags" avec mode répétition intégré, gratuit. Interface un peu moins intuitive que NFC Tools mais efficace pour les lots.
-
-Option 3 — Sur Android avec Tasker ou MacroDroid
-Tu peux scripter une routine qui écrit automatiquement dès qu'une puce est détectée, sans aucune interaction manuelle. Utile si tu as des centaines de puces à configurer.
-
-En pratique
-Pour un petit lot (10–50 puces), NFC TagWriter by NXP en mode répétition est probablement le meilleur rapport simplicité/gratuité. Tu poses les puces devant toi et tu les passes une par une en 2–3 secondes chacune.
-
-Tu as combien de puces à configurer, et est-ce qu'elles auront toutes la même URL ou des URLs différentes ?
-
-je souhaite ajouter une manière de se connecter à mon antenne bluetouth qui est branché à un system son, j'ai l'impression qu'il me faut une MAC adress, comment je la récupère ou bien comment faire ?
-
-26 mars
-
-Élucidé les méthodes pour récupérer l'adresse MAC et configurer l'appairage NFC
-Élucidé les méthodes pour récupérer l'adresse MAC et configurer l'appairage NFC
-Bonne idée ! C'est tout à fait faisable — NFC Tools supporte nativement les enregistrements de couplage Bluetooth.
-
-Récupérer la MAC address
-Méthode la plus simple : depuis un appareil déjà couplé
-
-Sur Android : Paramètres → Appareils connectés → Appareils associés → appuie sur le nom de ton antenne → le détail affiche la MAC (format XX:XX:XX:XX:XX:XX)
-
-Sur Windows : Paramètres → Bluetooth → clique sur ton appareil → Propriétés → tu la vois dans les infos
-
-Sur Mac : Réglages système → Bluetooth → maintiens le curseur sur l'appareil → Option+clic → "Infos sur l'appareil"
-
-Sur l'appareil lui-même : Souvent imprimée sur une étiquette sous le boîtier de l'antenne/récepteur.
-
-Écrire l'enregistrement Bluetooth sur la puce
-Dans NFC Tools : Écrire → Ajouter un enregistrement → Bluetooth
-
-Tu entres :
-
-La MAC address
-Le nom de l'appareil (optionnel mais pratique)
-⚠️ Limite importante : iOS
-Sur iPhone, le déclenchement Bluetooth via NFC est très restreint — Apple ne l'autorise pas de la même façon. Ça fonctionnera bien sur Android, mais sur iOS tu devras coupler manuellement.
-
-Tu veux ensuite combiner les deux sur une même puce (URL + Bluetooth) ? NFC Tools permet d'empiler plusieurs enregistrements NDEF dans un seul tag.
-
-1774522150189_image.png
-je ne trouve pas
-
-26 mars
-
-A réfléchi pendant 1 s
-A réfléchi pendant 1 s
-Tu y es presque ! Dans cette même liste, sélectionne "Bluetooth device address" — tu la vois vers le bas de la liste. C'est exactement ce qu'il te faut.
-
-1774522889753_image.png
-ça ne veut pas valider dans nfc tool ducoup j'ai ajouter des ":" tout les 2 caractères, j'ai pu valider et ecrire mais il se passe rien ensuite quand je tente de scanner
-
-26 mars
-
-Identifié mauvais appareil et limites NFC incompatibles
-Identifié mauvais appareil et limites NFC incompatibles
-Deux problèmes ici :
-
-Problème 1 — Ce n'est pas le bon appareil
-Tu as récupéré la MAC du Logitech BT Adapter — c'est le dongle USB Bluetooth de ton PC, pas ton récepteur audio. Ce n'est pas lui que tu veux coupler.
-
-Ce qu'il te faut c'est la MAC de ton récepteur Bluetooth branché à ton système son (le petit boîtier côté enceintes). C'est quoi exactement comme modèle ?
-
-Problème 2 — Limite du couplage NFC Bluetooth
-Le déclenchement Bluetooth via NFC (appelé NFC Handover) ne fonctionne que si l'appareil cible supporte activement ce protocole. La plupart des récepteurs audio Bluetooth basiques ne le supportent pas — dans ce cas le tag NFC ne peut rien déclencher automatiquement.
-
-Alternative plus fiable
-Sur Android, tu peux contourner ça avec un tag NFC qui ouvre directement les paramètres Bluetooth du téléphone, ou mieux, qui lance un Intent de couplage via une appli comme MacroDroid ou Tasker — ça, ça marche indépendamment du récepteur.
-
-C'est quoi ton récepteur audio, et tu veux que ça fonctionne sur Android, iOS, ou les deux ?
-
-photo.jpeg
-26 mars
-
-I notice the user prompt is empty, so I cannot determine the primary language or provide an appropriate summary. Please provide the user prompt so I can create an accurate summary in the correct language
-I notice the user prompt is empty, so I cannot determine the primary language or provide an appropriate summary. Please provide the user prompt so I can create an accurate summary in the correct language
-C'est le Logitech Bluetooth Audio Adapter (880-000452) — en fait la MAC 88:C6:26:70:9E:87 que tu as trouvée tout à l'heure est probablement la bonne, c'est cet appareil vu depuis Windows après couplage.
-
-Le vrai problème
-Cet adaptateur Logitech ne supporte pas le NFC Handover — c'est un récepteur audio basique sans puce NFC intégrée. Donc écrire sa MAC sur un tag NFC ne déclenchera jamais de couplage automatique, peu importe la configuration.
-
-Ce qui fonctionne vraiment sur Android
-Avec MacroDroid (gratuit) :
-
-Crée une macro → Déclencheur : Tag NFC (scanne ta puce)
-Action : Bluetooth → Connecter un appareil → sélectionne le Logitech
-Sauvegarde
-Ensuite tu colles ta puce NFC près du système son — un scan suffit à lancer la connexion automatiquement.
-
-Sur iOS
-Apple ne permet pas ce type d'automatisation Bluetooth via NFC. La seule option reste le couplage manuel.
-
-En résumé : oublie l'enregistrement Bluetooth natif dans NFC Tools, ça ne marchera pas avec ce matériel. Passe par MacroDroid sur Android, c'est la voie la plus directe. Tu veux que je te détaille la configuration de la macro ?
-
-et pour le wifi : Restanque_residents /Mp: Restanque25
-
-26 mars
-
-Orchestrated WiFi configuration while flagging security implications
-Orchestrated WiFi configuration while flagging security implications
-⚠️ Petite note : tu viens de partager ton mot de passe WiFi en clair dans le chat — pense à le changer si c'est un réseau sensible.
-
-Écrire les credentials WiFi sur une puce NFC
-Dans NFC Tools :
-
-Écrire → Ajouter un enregistrement → Wi-Fi Network
-
-Tu remplis :
-
-SSID : Restanque_residents
-Password : ton mot de passe
-Type : WPA/WPA2 (le plus courant)
-Puis Écrire → approche la puce.
-
-Ce qui se passe au scan
-Android : connexion automatique proposée immédiatement ✅
-
-iOS (iPhone 13+) : iOS 16+ affiche une notification pour rejoindre le réseau, l'utilisateur doit juste confirmer ✅ — c'est l'un des rares cas où iOS gère bien le NFC.
-
-Combiner WiFi + URL sur la même puce
-Tu peux empiler les deux dans NFC Tools — ton NTAG215 a 504 octets, largement assez pour WiFi + une URL. L'appareil exécutera les deux enregistrements à la suite.
-
-Tu veux qu'on fasse ça ?
-
-0be1715c4dcd344f81c27157292e229be970fec6.jpeg
-il me demande ça
-
-26 mars
-
-Examined WiFi encryption options for home networks
-Examined WiFi encryption options for home networks
-Choisis AES — c'est le standard actuel pour tous les routeurs WPA2 modernes. Les autres options sont soit obsolètes (WEP, TKIP), soit inutilement compliquées (AES/TKIP est un mode de compatibilité pour vieux appareils).
-
-je n'arrive pas dutout à setup la connexion wifi meme avec l'app de NXP
-
-26 mars
-
-Explored alternative NFC WiFi configuration methods and formats
-Explored alternative NFC WiFi configuration methods and formats
-Le type d'enregistrement "WiFi" natif est souvent capricieux. Voici une approche plus fiable :
-
-Contournement — Format texte WiFi QR
-Au lieu du record "WiFi Network", écris un simple enregistrement texte avec ce format standardisé :
-
-WIFI:S:Restanque_residents;T:WPA;P:Restanque25;;
-Dans NFC Tools : Écrire → Ajouter un enregistrement → Texte → colle cette ligne exactement, avec les ;; à la fin
-
-Android reconnaît ce format nativement et propose la connexion automatiquement.
-
-Si ça ne fonctionne toujours pas sur iOS
-Apple est très restrictif sur le WiFi via NFC. La solution de contournement la plus propre :
-
-Génère un QR code WiFi sur un site comme qr-code-generator.com
-Héberge l'image quelque part (ou utilise un service de redirection)
-Mets juste une URL sur la puce qui ouvre une page avec le QR code affiché
-→ L'utilisateur scanne la puce, voit le QR, pointe la caméra, connecté.
-
-Solution la plus simple pour ton cas
-Dis-moi : c'est pour que des visiteurs se connectent facilement à ton réseau ? Si oui, un simple tag NFC avec le mot de passe affiché en texte + le nom du réseau est parfois la solution la plus universelle et la moins frustrante.
-
-quel diference dans Qonto entre tap to pay on iPhone et in-person payments ?
-
-26 mars
-
-Démêlé la hiérarchie entre fonction spécifique et catégorie générale
-Démêlé la hiérarchie entre fonction spécifique et catégorie générale
-Ce sont en fait deux choses liées, pas vraiment deux alternatives distinctes :
-
-"In-Person Payments" = la catégorie
-C'est simplement le menu dans l'app Qonto qui regroupe tous les paiements encaissés en présentiel. Tu le retro 
-Help Center
-uves via Menu → In-person payments dans l'app mobile.
-
-"Tap to Pay on iPhone" = une fonctionnalité dans cette catégorie
-C'est une option intégrée développée par Apple, activée par Qonto, qui te permet de recevoir des paiements par carte directement depuis ton iPhone. 
-Help Center
-
-Il existe aussi dans cette même catégorie un terminal physique POS — un vrai terminal de paiement qui accepte toutes les cartes (tap, insertion, sans contact) avec impression de reçus intégrée. 
-Qonto
-
-En résumé
-Tap to Pay iPhone	Terminal POS
-Matériel	Aucun	Terminal physique
-Cartes	Contactless uniquement	Toutes (chip, bande, NFC)
-Usage	Mobile, flexible	Comptoir fixe
-Frais	0,8%	Idem
-Tap to Pay peut d'ailleurs être utilisé en complément du terminal POS 
-Help Center
- — les deux coexistent sous le même menu "In-Person Payments".
-
-Tu cherches à encaisser des paiements pour une activité en particulier ?
-
-je cherche à creer des moyens de paiements NFC, peut etre paypal, wero, qonto, etc ??
-
-26 mars
-
-Décortiqué les options de paiement NFC multiplateforme
-Décortiqué les options de paiement NFC multiplateforme
-Bonne idée ! La réalité c'est que le NFC ne peut pas déclencher un paiement directement — il peut par contre ouvrir un lien de paiement ou une app. Voici ce qui est faisable concrètement :
-
-Ce qui fonctionne vraiment
-💸 PayPal — Lien de paiement fixe
-Tu génères un lien paypal.me/tonpseudo/montant (ou sans montant pour que le payeur choisisse). → Tag NFC avec une URL, le scan ouvre directement la page PayPal.
-
-💚 Wero — Lien de paiement
-Wero génère des liens de demande de paiement depuis l'app.
-→ Même principe, URL sur le tag, ça ouvre l'app ou le navigateur.
-
-🔵 Qonto — Lien de paiement
-Qonto permet de créer des Payment Links (liens de paiement standalone). → Tu mets le lien sur le tag, le client scanne et paie par carte.
-
-🍊 Lydia / Sumeria
-Pareil, lien de demande d'argent générés depuis l'app.
-
-La limite principale
-Aucune de ces solutions ne fixe le montant automatiquement sauf si tu crées un lien avec un montant précis intégré (ce que PayPal et Qonto permettent).
-
-Approche la plus propre
-Crée une page intermédiaire simple (Linktree, Notion, ou une page HTML basique) avec tous tes moyens de paiement listés — et mets l'URL de cette page sur ta puce NFC. Le client scanne, choisit son moyen de paiement préféré.
-
-Tu veux qu'on construise cette page ? Et c'est pour quel contexte — vente ponctuelle, studio, événement ?
-
-est ce qu'il y a des modèles où le téléphone peut être placer plus loin, là il faut vraiment être collé
-
-26 mars
-
-Examined NFC distance limitations and alternative technologies
-Examined NFC distance limitations and alternative technologies
-C'est une contrainte physique du NFC, pas un problème de modèle de puce.
-
-Pourquoi c'est collé par design
-Le NFC (13.56 MHz) est volontairement limité à ~4 cm — c'est une spec de sécurité pour éviter les lectures non intentionnelles. Toutes les puces NTAG213/215/216 ont la même portée, peu importe la marque ou le prix.
-
-Options pour une portée plus grande
-📡 RFID UHF (860–960 MHz)
-Portée de 1 à 10 mètres selon l'antenne. Mais ça nécessite un lecteur dédié — les smartphones ne lisent pas l'UHF nativement. Hors de ton cas d'usage.
-
-📶 QR Code
-La solution la plus pragmatique si tu veux de la distance — un smartphone lit un QR code à 30–50 cm facilement, voire plus. Même contenu que ton tag NFC, même résultat.
-
-🔵 Bluetooth Low Energy (BLE) Beacon
-Des petits modules qui diffusent un lien en permanence dans un rayon de 10–30m. Le téléphone reçoit une notification si les notifications de proximité sont activées — mais c'est de moins en moins supporté nativement sur iOS/Android sans app dédiée.
-
-En pratique
-Si ton besoin c'est "le client n'a pas besoin de chercher où poser son téléphone", la combinaison la plus efficace est :
-
-NFC tag bien positionné + QR code imprimé juste à côté
-
-→ Chaque utilisateur utilise ce qu'il préfère, et le QR code résout le problème de distance.
-
-C'est pour quel contexte précis ? (comptoir, table, mur, extérieur...)
-
-pourtant quand je paie avec l'ipone sur certains TPE ça marche d'assez loin
-
-26 mars
-
-Reconciled powered reader strength with passive tag limitations
-Reconciled powered reader strength with passive tag limitations
-Très bonne observation ! Tu as raison, et la différence est fondamentale :
-
-Pourquoi ça marche de plus loin sur un TPE
-Un TPE est un lecteur NFC actif — il génère lui-même un champ électromagnétique puissant et alimenté. C'est lui qui "cherche" la carte ou le téléphone.
-
-Ton iPhone avec Apple Pay répond à ce champ fort → portée plus grande.
-
-Le problème avec tes puces NTAG
-Tes tags NFC sont passifs — ils n'ont aucune alimentation. Ils attendent d'être alimentés par le champ du lecteur (ton téléphone). Et le champ NFC émis par un smartphone est volontairement faible (consommation batterie + sécurité).
-
-Résultat :
-
-TPE → iPhone : le TPE puissant lit l'iPhone facilement ✅
-iPhone → tag passif : le téléphone émet peu, le tag répond faiblement ❌ portée ~4cm
-Si tu veux vraiment de la portée
-Il te faudrait un lecteur NFC actif alimenté côté installation — un module type ACR122U ou un ESP32 avec lecteur PN532 branché sur secteur, qui génère un champ fort et peut lire les tags à 10-15 cm.
-
-Ça t'ouvrirait d'ailleurs des possibilités intéressantes avec TouchDesigner — détecter un tag à distance et déclencher quelque chose dans une installation. Ça correspond à ce que tu explores avec Universal Sucker ?
-
-je peux recuperer des infos du NFC reader directement dans TD ? comment ?
-
-26 mars
-
-Examiné les options pour intégrer données NFC dans TouchDesigner
-Examiné les options pour intégrer données NFC dans TouchDesigner
-Oui, plusieurs façons selon le hardware que tu utilises !
-
-Option 1 — ESP32 + PN532 → TouchDesigner via OSC/Serial
-C'est la voie la plus naturelle pour toi vu que tu travailles déjà avec les ESP32-S3.
-
-Chaîne :
-
-Tag NFC → PN532 → ESP32 → OSC/Serial → TouchDesigner
-L'ESP32 lit le tag via le PN532 (I2C ou SPI), extrait l'UID ou le contenu NDEF, et l'envoie à TD via :
-
-OSC (UDP) → oscin CHOP dans TD
-Serial → Serial DAT dans TD
-C'est la solution la plus flexible et la plus propre pour une installation.
-
-Option 2 — Lecteur USB (ACR122U) → TouchDesigner via Python
-Le ACR122U se branche en USB et s'interface via la lib Python nfcpy ou smartcard.
-
-Dans TD, un Script DAT en Python peut écouter en continu :
-
-python
-import nfc
-
-def on_connect(tag):
-    op.Serial1.send(tag.identifier.hex())
-
-clf = nfc.ContactlessFrontend('usb')
-clf.connect(rdwr={'on-connect': on_connect})
-Moins élégant que l'OSC mais ça marche sans microcontrôleur supplémentaire.
-
-Option 3 — WebSocket (si tu veux quelque chose de plus modulaire)
-ESP32 lit le tag → envoie en WebSocket → WebSocket DAT dans TD
-
-Pratique si d'autres appareils doivent aussi recevoir l'info en parallèle.
-
-Ce que TD peut recevoir
-Une fois la donnée dans TD tu récupères :
-
-L'UID du tag (identifiant unique, 7 octets) → pour identifier quelle puce
-Le contenu NDEF → URL, texte, ou données custom
-L'événement de présence → tag détecté / retiré
-Ce qui m'intéresse pour toi
-Avec un PN532 bien positionné sur scène et l'UID des tags, tu pourrais par exemple associer chaque puce à un performer ou un objet et déclencher des éléments visuels/sonores à leur approche.
-
-Tu veux qu'on commence par le câblage ESP32 + PN532, ou directement le code Arduino + réception dans TD ?
-
-je vais pas faire ça maintenant mais 'est bien de savoir que c'est possible. Autrement avec les puces que j'ai là quels sont les autres possibilités à explorer ?
-
-26 mars
-
-Inventoried alternative applications for NTAG215 chip capabilities
-Inventoried alternative applications for NTAG215 chip capabilities
-Voilà un tour d'horizon de ce qui est faisable avec tes NTAG215 :
-
-Contenu / Déclenchement
-vCard — carte de contact complète (nom, tel, email, site) qui s'ajoute directement au répertoire
-Email pré-rempli — ouvre l'app mail avec destinataire + sujet + corps déjà écrits
-SMS pré-rempli — même principe
-Géolocalisation — ouvre Maps/Google Maps sur une adresse précise
-Événement calendrier — ajoute directement un event avec date, lieu, description
-Automatisation (Android surtout)
-Avec MacroDroid ou Tasker, un tag peut déclencher :
-
-Activer/désactiver le WiFi, Bluetooth, NFC
-Lancer une app spécifique
-Régler le volume, la luminosité
-Passer en mode silencieux / ne pas déranger
-Lancer une playlist Spotify / Apple Music
-Envoyer un message automatique
-Sécurité / Contrôle d'accès
-Mot de passe de protection — le tag ne se lit qu'avec un code PIN
-Compteur d'accès — la puce enregistre combien de fois elle a été lue
-Verrouillage en écriture — figer définitivement le contenu
-Usage créatif / Installation
-Tag = identité d'objet — chaque objet physique a son tag, scanné = action déclenchée
-Storytelling séquentiel — chaque puce révèle une partie d'un contenu, dans un ordre
-Redirection dynamique — le tag pointe vers une URL que tu contrôles côté serveur, tu changes la destination sans réécrire la puce
-Formulaire / check-in — scan = ouverture d'un Google Form pré-rempli
-Le plus puissant pour toi : la redirection dynamique
-Tu écris une seule fois une URL type tondomaine.com/nfc/tag01 sur la puce — et côté serveur tu changes à tout moment ce vers quoi ça redirige. Toutes tes puces deviennent reconfigurables à distance sans les réécrire.
-
-C'est ce qui t'intéresse le plus dans ce lot ?
-
-comment je fait pour ajouter un event ?$
-
-26 mars
-
-Démêlé une question simple sur l'ajout d'événement
-Démêlé une question simple sur l'ajout d'événement
-Dans NFC Tools :
-
-Écrire → Ajouter un enregistrement → Custom URL
-
-Et tu utilises ce format :
-
-BEGIN:VCALENDAR
-VERSION:2.0
-BEGIN:VEVENT
-SUMMARY:Nom de l'événement
-DTSTART:20260401T190000Z
-DTEND:20260401T220000Z
-LOCATION:Adresse ou lieu
-DESCRIPTION:Description optionnelle
-END:VEVENT
-END:VCALENDAR
-Format des dates
-DTSTART:20260401T190000Z = 2026 / 04 / 01 à 19h00 UTC
-
-⚠️ Le Z final = heure UTC — si tu es en heure française (UTC+2 en été), mets 17h00 pour un event à 19h00 heure locale. Ou supprime le Z et ajoute le fuseau :
-
-DTSTART;TZID=Europe/Paris:20260401T190000
-Dans NFC Tools
-Cherche l'enregistrement type "iCalendar" ou "Agenda" selon la version — certaines versions de NFC Tools ont un champ dédié, sinon passe par Texte et colle le bloc directement.
-
-Compatibilité
-Android : ouvre Google Calendar avec l'event pré-rempli ✅
-iOS : ouvre Apple Calendar directement ✅
-Tu veux le faire pour quel type d'événement ?
-
-BEGIN:VCALENDAR
-VERSION:2.0
-BEGIN:VEVENT
-SUMMARY: Vernissage Julien Barriol "BLA-BLA" Galerie Cilas
-DTSTART:20260401T190000Z
-DTEND:20260401T220000Z
-LOCATION: 3 Rue du Lantissargues, 34000 Montpellier
-DESCRIPTION: contact@galerie-cilas.com
-END:VEVENT
-END:VCALENDAR   c'est le 26 Mars à 18h
-
-26 mars
-
-Reconciled French timezone conversion for event correction
-Reconciled French timezone conversion for event correction
-Voici le bloc corrigé :
-
-BEGIN:VCALENDAR
-VERSION:2.0
-BEGIN:VEVENT
-SUMMARY:Vernissage Julien Barriol "BLA-BLA" Galerie Cilas
-DTSTART:20260326T170000Z
-DTEND:20260326T200000Z
-LOCATION:3 Rue du Lantissargues, 34000 Montpellier
-DESCRIPTION:contact@galerie-cilas.com
-END:VEVENT
-END:VCALENDAR
-Ce que j'ai changé :
-
-Date → 20260326 (26 mars)
-Heure → 170000Z (18h heure française = 17h UTC, car le 26 mars on est encore en heure d'hiver UTC+1)
-Fin → 200000Z (21h heure française, j'ai supposé 3h)
-Supprimé les espaces après les : dans LOCATION et DESCRIPTION — ça peut poser problème sur certains appareils
-⚠️ Le changement d'heure français 2026 c'est le 29 mars, donc le 26 on est bien encore à UTC+1.
-
-Colle ça dans NFC Tools → Écrire → Texte. Tu veux aussi mettre une URL en second enregistrement sur la même puce ?
-
-f16986b7b5820f480553af9e7c6d268e2b11b491.jpeg
-je suis sur iOS et iPhone 15 Pro, ça ne marche pas en text. Peut être en custom ?
-
-26 mars
-
-Identified correct MIME type pour événement calendrier iOS
-Identified correct MIME type pour événement calendrier iOS
-Oui ! Le problème c'est le Content-type. Change :
-
-Champ gauche : text
-Champ droit : calendar
-Donc text/calendar au lieu de text/plain — c'est le MIME type officiel des fichiers iCalendar. iOS reconnaîtra alors le contenu et proposera de l'ajouter directement à Apple Calendar.
-
-ça ne fonctionne pas
-
-26 mars
-
-Investigated iOS NFC calendar integration and weighed hosting solutions
-Investigated iOS NFC calendar integration and weighed hosting solutions
-iOS est très restrictif sur les enregistrements NFC custom — il ne gère pas nativement le text/calendar depuis un tag.
-
-Solution la plus fiable pour iOS
-Héberge le fichier .ics en ligne et mets simplement une URL sur la puce. Quand iOS ouvre un lien vers un .ics, il propose automatiquement de l'ajouter à Apple Calendar.
-
-Comment faire gratuitement
-Option la plus simple — Google Drive :
-
-Crée un fichier texte, renomme-le vernissage.ics, colle le contenu dedans
-Upload sur Google Drive
-Clic droit → Obtenir le lien → Accessible à tous
-Transforme le lien en lien direct :
-Lien Drive : drive.google.com/file/d/XXXXX/view
-Lien direct : drive.google.com/uc?export=download&id=XXXXX
-Mets cette URL sur ta puce NFC en enregistrement URL
-Option encore plus simple — GitHub Gist :
-
-Va sur gist.github.com
-Colle le contenu, nomme le fichier vernissage.ics
-Crée le Gist public → copie le lien Raw
-Ce lien direct sur ta puce NFC
-Le scan ouvrira le fichier .ics et iOS proposera immédiatement "Ajouter à Calendar". Tu veux que je t'aide à générer le fichier ?
-
-comment je transforme le lien ? https://drive.google.com/file/d/1tkuH64gsUZgP79HWAgwSZZ5-F1xu048B/view?usp=sharing
-
-26 mars
-
-A réfléchi pendant 2 s
-A réfléchi pendant 2 s
-Ton lien direct est :
-
-https://drive.google.com/uc?export=download&id=1tkuH64gsUZgP79HWAgwSZZ5-F1xu048B
-J'ai extrait l'ID 1tkuH64gsUZgP79HWAgwSZZ5-F1xu048B depuis ton lien et remplacé le reste par le format standard Google Drive.
-
-Mets cette URL directement sur ta puce en enregistrement URL dans NFC Tools.
-
-quand je scan il télécharge le fichier et ensuite il faut choisir où l'enregistrer ce n'est pas dutout pratique
-
-26 mars
-
-Explored solutions pour ouvrir directement le calendrier sans téléchargement
-Explored solutions pour ouvrir directement le calendrier sans téléchargement
-Deux solutions bien plus fluides :
-
-Option 1 — webcal:// (la plus directe)
-Change juste le début de l'URL sur ta puce :
-
-webcal://drive.google.com/uc?export=download&id=1tkuH64gsUZgP79HWAgwSZZ5-F1xu048B
-iOS reconnaît le protocole webcal:// et ouvre directement Apple Calendar avec une popup "Ajouter" — sans téléchargement ni choix de dossier.
-
-Option 2 — Lien Google Calendar (universel)
-Crée un lien qui ouvre directement un formulaire "Ajouter à mon agenda" :
-
-https://calendar.google.com/calendar/render?action=TEMPLATE&text=Vernissage+Julien+Barriol+BLA-BLA+Galerie+Cilas&dates=20260326T170000Z/20260326T200000Z&location=3+Rue+du+Lantissargues+34000+Montpellier&details=contact@galerie-cilas.com
-Le scan ouvre le navigateur avec un bouton "Enregistrer" — fonctionne sur iOS et Android, avec Google Calendar ou Apple Calendar.
-
-Je te recommande de tester Option 1 d'abord — si ça marche c'est le plus élégant. L'Option 2 est le meilleur fallback universel.
-
-comment je fait un lien webcal dans l'app alors qu'il ajoute https:// directement
-
-26 mars
-
-Identifié l'obstacle technique et proposé solution alternative
-Identifié l'obstacle technique et proposé solution alternative
-Dans NFC Tools, au lieu de choisir URL, choisis Custom URL — ce champ te laisse écrire le protocole toi-même sans rien ajouter automatiquement.
-
-Tu tapes directement :
-
-webcal://drive.google.com/uc?export=download&id=1tkuH64gsUZgP79HWAgwSZZ5-F1xu048B
-est il possible de paramétrer une puce pour qu’elle by-pass la requête de l’iphone ?
-
-00:57
-
-Examined iOS NFC security limitations et possibilités alternatives
-Examined iOS NFC security limitations et possibilités alternatives
-Non — c'est une contrainte imposée par Apple au niveau d'iOS, pas par la puce. Aucun enregistrement NDEF ne peut contourner ça.
-
-Ce qu'iOS impose toujours
-Une notification/banner s'affiche en haut de l'écran
-L'utilisateur doit tapper pour confirmer l'action
-Impossible à bypasser depuis le tag
-C'est délibéré — Apple considère qu'un déclenchement automatique silencieux serait une faille de sécurité.
-
-La seule exception : App Clip
-Si tu développes une app iOS avec une App Clip, un tag NFC peut la déclencher avec une interaction très réduite — mais ça nécessite de développer et publier une app sur l'App Store. Hors de portée pour un usage simple.
-
-Sur Android c'est différent
-Android peut être configuré pour ouvrir directement sans confirmation, notamment via Tasker/MacroDroid. La popup est optionnelle selon les paramètres système.
-
-En pratique pour ton vernissage, la banner iOS est rapide et claire — la plupart des gens trouvent ça intuitif. Le vrai frein c'est plutôt que les gens ne savent pas qu'il faut approcher leur téléphone. Un petit visuel "Scanner ici" aide beaucoup.
-
-pour le lien google calendar, il peut ouvrir l'App plutôt que la page web ?
-
-01:01
-Oui ! Remplace https://calendar.google.com/calendar/render par googlechrome:// ... non, plus simple :
-
-Utilise ce format :
-
-https://calendar.google.com/calendar/r/eventedit?text=Vernissage+Julien+Barriol+BLA-BLA+Galerie+Cilas&dates=20260326T170000Z/20260326T200000Z&location=3+Rue+du+Lantissargues+34000+Montpellier&details=contact@galerie-cilas.com
-iOS redirige automatiquement vers l'app Google Calendar si elle est installée, sinon ça ouvre Safari.
-
-Pour forcer l'ouverture de l'app (si installée)
-Utilise le scheme natif de Google Calendar :
-
-googlecalendar://calendar.google.com/calendar/r/eventedit?text=Vernissage+Julien+Barriol+BLA-BLA+Galerie+Cilas&dates=20260326T170000Z/20260326T200000Z&location=3+Rue+du+Lantissargues+34000+Montpellier&details=contact@galerie-cilas.com
-⚠️ Avec googlecalendar:// — si l'app n'est pas installée, le lien ne fonctionnera pas du tout. Donc le premier lien https:// est plus sûr pour un usage public comme un vernissage où tu ne contrôles pas les téléphones des visiteurs.
-
-parfait par contre pour le lien iOS, il m'ouvre une page pour s'inscrire à un calendrier aulieu de juste faire apparaitre l'event
-
-13:41
-
-Investigated webcal limitations et conçut solution HTML alternative
-Investigated webcal limitations et conçut solution HTML alternative
-C'est normal — webcal:// est conçu pour s'abonner à un calendrier récurrent, pas ajouter un event unique. C'est le mauvais outil pour ce cas.
-
-La solution la plus propre
-Une petite page HTML intermédiaire avec deux boutons, que tu mets en URL sur ta puce :
-
-"Ajouter à Apple Calendar" → lien vers le .ics
-"Ajouter à Google Calendar" → lien https://calendar.google.com/...
-Je peux te générer cette page en HTML, tu l'héberges sur GitHub Pages (gratuit) et tu mets son URL sur ta puce.
-
-Ça te donne aussi l'occasion de faire quelque chose de joli aux couleurs du vernissage. Tu veux que je te la crée ?
-
-je veux bien oui
-
-13:42
-
-Architected elegant HTML vernissage page with editorial aesthetic
-Architected elegant HTML vernissage page with editorial aesthetic
-Voilà ! Style éditorial, typographie serif italique, grain de papier, palette crème/encre/rouge.
-
-Pour l'héberger gratuitement sur GitHub Pages
-Va sur github.com → New repository → nomme-le vernissage-bla-bla
-Upload le fichier vernissage.html, renomme-le index.html
-Settings → Pages → Source : main branch
-Ton URL sera : https://tonpseudo.github.io/vernissage-bla-bla
-Cette URL sur ta puce NFC → le scan ouvre la page → l'utilisateur choisit son calendrier.
-
-Tu veux modifier quelque chose dans le design ?
-
-Vernissage
-Code · HTML 
-c'est très bien mais est ce que visuellement tu peux reprendre les codes de l'event : https://www.instagram.com/galeriecilas/
-
-13:44
-
-Failed to fetch: https://www.instagram.com/galeriecilas/
-Failed to fetch: https://www.instagram.com/galeriecilas/
-Instagram bloque l'accès automatique. Tu peux me partager quelques screenshots du feed ou de l'affiche de l'événement ? Ça me permettra de capter la palette, la typo et l'ambiance exacte pour les reproduire fidèlement.
-
-1774616188386_image.png
-étape 3 ?
-
-13:56
-
-Guidant l'utilisateur à travers l'activation de GitHub Pages
-Guidant l'utilisateur à travers l'activation de GitHub Pages
-Tu y es presque ! Tu vois déjà les bons réglages :
-
-Branch → main est déjà sélectionné ✅
-Dossier → / (root) est déjà sélectionné ✅
-Clique sur Save 🟦
-GitHub va activer Pages et te donner l'URL dans la foulée — recharge la page dans 30 secondes et l'URL apparaîtra en haut de cette même section.
-
-Et pour l'Instagram de la galerie, tu peux me faire quelques screenshots du feed ou de l'affiche BLA-BLA ? Je ne peux pas y accéder directement.
-
-étape 4 ? https://github.com/Synanta/Bla-Bla
-
-13:58
-
-Dérivé l'URL GitHub Pages à partir du dépôt fourni
-Dérivé l'URL GitHub Pages à partir du dépôt fourni
-Ton URL GitHub Pages est :
-
-https://synanta.github.io/Bla-Bla
-Attends 1-2 minutes que GitHub déploie, puis teste dans ton navigateur. C'est cette URL que tu mets sur ta puce NFC dans NFC Tools → URL.
-
-Et envoie-moi des screenshots Instagram dès que tu peux pour qu'on retravaille le visuel !
-
-photo.jpeg
-photo.jpeg
-voici le flyer et la réel insta : https://www.instagram.com/reel/DVWXSqGCGPF/?igsh=cGJvNDdrNXRpcTF6
-
-14:01
-
-Analysé le flyer pour extraire l'identité visuelle et typographique
-Analysé le flyer pour extraire l'identité visuelle et typographique
-Parfait, je vois tout ce qu'il faut — fond blanc, rouge vif, typo bold condensée, le rectangle autour de BLA-BLA, le noir pour les infos, et l'esthétique du cartel de galerie. Je refais ça maintenant.
-
-
-2 fichiers créés, a exécuté une commande, lu un fichier
-2 fichiers créés, a exécuté une commande, lu un fichier
-Voilà — j'ai repris fidèlement les codes du flyer :
-
-BLA-BLA en gras condensé dans le rectangle rouge
-Rouge 
-#d42b2b identique au flyer
-Tag "Présente" fond noir comme sur l'affiche
-Typographie Barlow Condensed bold, très proche de l'original
-Les deux dates (vernissage + finissage) présentes
-Tu peux maintenant remplacer le fichier index.html sur GitHub avec ce nouveau, et l'URL de ta puce reste la même. Tu veux ajuster quoi que ce soit ?
-
-Vernissage
-Code · HTML 
-parfait par contre le lien calendar iOS renvoit tjrs vers une subscribe page et je souhaite aussi que tu ajoute un plan google map integrer dans la page avec l'adresse : https://share.google/jwH7Y0leAnSDzjRmf
-
-14:07
-
-Architected calendar blob solution et intégra carte Google Maps
-Architected calendar blob solution et intégra carte Google Maps
-Pour le calendrier iOS, je vais générer le fichier .ics directement en JavaScript dans la page — pas besoin de serveur externe, ça contourne le problème Google Drive. Et j'intègre la carte.
-
-
-A exécuté une commande, fichier créé, lu un fichier
-A exécuté une commande, fichier créé, lu un fichier
-Voilà les deux nouveautés :
-
-Apple Calendar — le bouton génère maintenant le fichier .ics directement en JavaScript et navigue vers un Blob URL. Sur iOS Safari, ça ouvre Apple Calendar avec l'event pré-rempli sans passer par aucun serveur externe.
-
-Google Maps — carte intégrée avec un bouton "Ouvrir dans Google Maps" qui renvoie vers ton lien de partage.
-
-Remplace le index.html sur GitHub avec ce fichier et c'est bon. Tu veux tester d'abord ?
-
-Vernissage
-Code · HTML 
-
-
-
-
-
-
-Claude est une IA et peut faire des erreurs. Veuillez vérifier les réponses.
-Vernissage · HTML
-Copier
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -788,20 +8,20 @@ Copier
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
- 
+
   :root {
     --red: #d42b2b;
     --black: #111111;
     --white: #ffffff;
   }
- 
+
   html, body {
     min-height: 100%;
     background: var(--white);
     color: var(--black);
     font-family: 'Barlow', sans-serif;
   }
- 
+
   body {
     display: flex;
     flex-direction: column;
@@ -810,25 +30,25 @@ Copier
     min-height: 100vh;
     padding: 2.5rem 1.5rem;
   }
- 
+
   .wrapper {
     max-width: 400px;
     width: 100%;
     animation: fadeIn 0.5s ease both;
   }
- 
+
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: translateY(0); }
   }
- 
+
   .galerie-header {
     display: flex;
     align-items: center;
     gap: 0.6rem;
     margin-bottom: 2rem;
   }
- 
+
   .presente-tag {
     background: var(--black);
     color: var(--white);
@@ -839,7 +59,7 @@ Copier
     text-transform: uppercase;
     padding: 0.3rem 0.5rem;
   }
- 
+
   .galerie-name {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 0.75rem;
@@ -848,14 +68,14 @@ Copier
     text-transform: uppercase;
     color: var(--red);
   }
- 
+
   .title-box {
     border: 4px solid var(--red);
     padding: 0.6rem 1rem;
     margin-bottom: 0.8rem;
     width: 100%;
   }
- 
+
   .title-box h1 {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900;
@@ -865,7 +85,7 @@ Copier
     color: var(--red);
     text-transform: uppercase;
   }
- 
+
   .artist {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: clamp(1.4rem, 6vw, 1.8rem);
@@ -874,21 +94,21 @@ Copier
     color: var(--red);
     margin-bottom: 2.5rem;
   }
- 
+
   .divider {
     border: none;
     border-top: 2px solid var(--black);
     margin-bottom: 1.4rem;
   }
- 
+
   .info-block { margin-bottom: 2rem; }
- 
+
   .info-row {
     display: flex;
     flex-direction: column;
     margin-bottom: 1.2rem;
   }
- 
+
   .info-type {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 0.65rem;
@@ -898,7 +118,7 @@ Copier
     color: #888;
     margin-bottom: 0.15rem;
   }
- 
+
   .info-date {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900;
@@ -908,7 +128,7 @@ Copier
     color: var(--black);
     line-height: 1;
   }
- 
+
   .info-sub {
     font-family: 'Barlow', sans-serif;
     font-size: 0.85rem;
@@ -916,13 +136,13 @@ Copier
     color: #444;
     margin-top: 0.15rem;
   }
- 
+
   .info-divider {
     border: none;
     border-top: 1px solid #ddd;
     margin: 1rem 0;
   }
- 
+
   /* MAP */
   .map-wrapper {
     width: 100%;
@@ -930,14 +150,14 @@ Copier
     border: 2px solid var(--black);
     overflow: hidden;
   }
- 
+
   .map-wrapper iframe {
     display: block;
     width: 100%;
     height: 200px;
     border: none;
   }
- 
+
   .map-link {
     display: flex;
     align-items: center;
@@ -953,14 +173,14 @@ Copier
     text-transform: uppercase;
     transition: background 0.15s;
   }
- 
+
   .map-link:hover { background: #333; }
- 
+
   .map-link svg {
     width: 14px;
     height: 14px;
   }
- 
+
   /* BUTTONS */
   .cta-label {
     font-family: 'Barlow Condensed', sans-serif;
@@ -971,13 +191,13 @@ Copier
     color: #888;
     margin-bottom: 0.8rem;
   }
- 
+
   .buttons {
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
   }
- 
+
   .btn {
     display: flex;
     align-items: center;
@@ -995,35 +215,35 @@ Copier
     width: 100%;
     text-align: left;
   }
- 
+
   .btn-apple {
     background: var(--black);
     color: var(--white);
     border: 2px solid var(--black);
   }
- 
+
   .btn-apple:hover {
     background: var(--white);
     color: var(--black);
   }
- 
+
   .btn-google {
     background: var(--white);
     color: var(--red);
     border: 2px solid var(--red);
   }
- 
+
   .btn-google:hover {
     background: var(--red);
     color: var(--white);
   }
- 
+
   .btn svg {
     width: 16px;
     height: 16px;
     flex-shrink: 0;
   }
- 
+
   .footer {
     margin-top: 2rem;
     border-top: 2px solid var(--black);
@@ -1032,7 +252,7 @@ Copier
     justify-content: space-between;
     align-items: center;
   }
- 
+
   .footer-text {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 0.65rem;
@@ -1041,7 +261,7 @@ Copier
     text-transform: uppercase;
     color: #888;
   }
- 
+
   .footer-red {
     font-family: 'Barlow Condensed', sans-serif;
     color: var(--red);
@@ -1054,37 +274,37 @@ Copier
 </head>
 <body>
 <div class="wrapper">
- 
+
   <div class="galerie-header">
     <span class="presente-tag">Présente</span>
     <span class="galerie-name">Galerie Cilas</span>
   </div>
- 
+
   <div class="title-box">
     <h1>Bla–Bla</h1>
   </div>
- 
+
   <p class="artist">Julien Barriol</p>
- 
+
   <hr class="divider">
- 
+
   <div class="info-block">
     <div class="info-row">
       <span class="info-type">Vernissage</span>
       <span class="info-date">Jeudi 26 Mars</span>
       <span class="info-sub">À partir de 18h00</span>
     </div>
- 
+
     <hr class="info-divider">
- 
+
     <div class="info-row">
       <span class="info-type">Finissage</span>
       <span class="info-date">Jeudi 23 Avril</span>
       <span class="info-sub">À partir de 18h00</span>
     </div>
- 
+
     <hr class="info-divider">
- 
+
     <div class="info-row">
       <span class="info-type">Lieu</span>
       <span class="info-sub" style="font-size:0.95rem; color: var(--black); font-weight:700; line-height:1.5;">
@@ -1092,7 +312,7 @@ Copier
       </span>
     </div>
   </div>
- 
+
   <!-- MAP -->
   <div class="map-wrapper">
     <iframe
@@ -1112,11 +332,11 @@ Copier
       </svg>
     </a>
   </div>
- 
+
   <p class="cta-label">Ajouter à mon agenda</p>
- 
+
   <div class="buttons">
- 
+
     <!-- Apple Calendar : génère le .ics en JS, iOS l'ouvre directement dans Calendar -->
     <button class="btn btn-apple" onclick="downloadICS()">
       <span>Apple Calendar</span>
@@ -1125,7 +345,7 @@ Copier
         <path d="M16 2v4M8 2v4M3 10h18"/>
       </svg>
     </button>
- 
+
     <a class="btn btn-google"
        href="https://calendar.google.com/calendar/r/eventedit?text=Vernissage+Julien+Barriol+%22BLA-BLA%22+Galerie+Cilas&dates=20260326T170000Z/20260326T200000Z&location=3+Rue+du+Lantissargues+34000+Montpellier&details=contact@galerie-cilas.com">
       <span>Google Calendar</span>
@@ -1134,16 +354,16 @@ Copier
         <path d="M16 2v4M8 2v4M3 10h18"/>
       </svg>
     </a>
- 
+
   </div>
- 
+
   <div class="footer">
     <span class="footer-text">contact@galerie-cilas.com</span>
     <span class="footer-red">Galerie Cilas</span>
   </div>
- 
+
 </div>
- 
+
 <script>
 function downloadICS() {
   const ics = [
@@ -1159,15 +379,14 @@ function downloadICS() {
     'END:VEVENT',
     'END:VCALENDAR'
   ].join('\r\n');
- 
+
   const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(blob);
- 
+
   // iOS Safari : naviguer vers le blob ouvre Calendar directement
   window.location.href = url;
 }
 </script>
- 
+
 </body>
 </html>
- 
