@@ -5,24 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BLA-BLA — Julien Barriol</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --cream: #f0ebe0;
-    --ink: #1a1612;
-    --red: #c0392b;
-    --gray: #7a7065;
-    --border: #c8bfb0;
+    --red: #d42b2b;
+    --black: #111111;
+    --white: #ffffff;
   }
 
   html, body {
-    height: 100%;
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'Courier Prime', monospace;
-    overflow-x: hidden;
+    min-height: 100%;
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Barlow', sans-serif;
   }
 
   body {
@@ -31,124 +28,174 @@
     align-items: center;
     justify-content: center;
     min-height: 100vh;
-    padding: 2rem 1.5rem;
-  }
-
-  /* grain overlay */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 100;
-    opacity: 0.5;
+    padding: 2.5rem 1.5rem;
   }
 
   .wrapper {
-    max-width: 420px;
+    max-width: 400px;
     width: 100%;
-    animation: fadeUp 0.8s ease both;
+    animation: fadeIn 0.5s ease both;
   }
 
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  /* header line */
-  .rule-top {
-    border: none;
-    border-top: 2px solid var(--ink);
-    margin-bottom: 0.4rem;
-  }
-
-  .label {
-    font-size: 0.65rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--gray);
-    margin-bottom: 1.4rem;
-  }
-
-  /* title block */
-  .title-block {
-    margin-bottom: 1.6rem;
-  }
-
-  .title-block h1 {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: clamp(3.2rem, 14vw, 5rem);
-    line-height: 0.92;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
-
-  .title-block h1 span {
-    color: var(--red);
-  }
-
-  .artist {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    margin-top: 0.6rem;
-    color: var(--gray);
-  }
-
-  /* info grid */
-  .info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.1rem 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    padding: 1rem 0;
+  .galerie-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     margin-bottom: 2rem;
   }
 
-  .info-item {
-    padding: 0.5rem 0;
-  }
-
-  .info-item:nth-child(odd) {
-    border-right: 1px solid var(--border);
-    padding-right: 1rem;
-  }
-
-  .info-item:nth-child(even) {
-    padding-left: 1rem;
-  }
-
-  .info-key {
+  .presente-tag {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
     font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.5rem;
+  }
+
+  .galerie-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  .title-box {
+    border: 4px solid var(--red);
+    padding: 0.6rem 1rem;
+    margin-bottom: 0.8rem;
+    width: 100%;
+  }
+
+  .title-box h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(4rem, 22vw, 6.5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+
+  .artist {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.4rem, 6vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--red);
+    margin-bottom: 2.5rem;
+  }
+
+  .divider {
+    border: none;
+    border-top: 2px solid var(--black);
+    margin-bottom: 1.4rem;
+  }
+
+  .info-block { margin-bottom: 2rem; }
+
+  .info-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.2rem;
+  }
+
+  .info-type {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--gray);
-    margin-bottom: 0.25rem;
+    color: #888;
+    margin-bottom: 0.15rem;
   }
 
-  .info-val {
+  .info-date {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .info-sub {
+    font-family: 'Barlow', sans-serif;
     font-size: 0.85rem;
-    line-height: 1.4;
-    color: var(--ink);
+    font-weight: 500;
+    color: #444;
+    margin-top: 0.15rem;
   }
 
-  /* buttons */
+  .info-divider {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 1rem 0;
+  }
+
+  /* MAP */
+  .map-wrapper {
+    width: 100%;
+    margin-bottom: 2rem;
+    border: 2px solid var(--black);
+    overflow: hidden;
+  }
+
+  .map-wrapper iframe {
+    display: block;
+    width: 100%;
+    height: 200px;
+    border: none;
+  }
+
+  .map-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.8rem;
+    background: var(--black);
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: background 0.15s;
+  }
+
+  .map-link:hover { background: #333; }
+
+  .map-link svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* BUTTONS */
   .cta-label {
-    font-size: 0.6rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--gray);
+    color: #888;
     margin-bottom: 0.8rem;
   }
 
   .buttons {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.6rem;
   }
 
   .btn {
@@ -156,40 +203,40 @@
     align-items: center;
     justify-content: space-between;
     padding: 1rem 1.2rem;
-    border: 1.5px solid var(--ink);
-    background: transparent;
-    color: var(--ink);
     text-decoration: none;
-    font-family: 'Courier Prime', monospace;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     cursor: pointer;
-    transition: background 0.2s, color 0.2s;
-    position: relative;
-    overflow: hidden;
+    transition: all 0.18s ease;
+    border: none;
+    width: 100%;
+    text-align: left;
   }
 
-  .btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--ink);
-    transform: translateX(-100%);
-    transition: transform 0.25s ease;
-    z-index: 0;
+  .btn-apple {
+    background: var(--black);
+    color: var(--white);
+    border: 2px solid var(--black);
   }
 
-  .btn:hover::before { transform: translateX(0); }
-  .btn:hover { color: var(--cream); }
+  .btn-apple:hover {
+    background: var(--white);
+    color: var(--black);
+  }
 
-  .btn span, .btn svg { position: relative; z-index: 1; }
+  .btn-google {
+    background: var(--white);
+    color: var(--red);
+    border: 2px solid var(--red);
+  }
 
-  .btn-apple { border-color: var(--ink); }
-  .btn-google { border-color: var(--red); color: var(--red); }
-
-  .btn-google::before { background: var(--red); }
-  .btn-google:hover { color: var(--cream); }
+  .btn-google:hover {
+    background: var(--red);
+    color: var(--white);
+  }
 
   .btn svg {
     width: 16px;
@@ -197,70 +244,112 @@
     flex-shrink: 0;
   }
 
-  /* footer */
   .footer {
     margin-top: 2rem;
-    font-size: 0.6rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--border);
-    text-align: center;
+    border-top: 2px solid var(--black);
+    padding-top: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
-  .rule-bottom {
-    border: none;
-    border-top: 2px solid var(--ink);
-    margin-top: 0.4rem;
+  .footer-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #888;
+  }
+
+  .footer-red {
+    font-family: 'Barlow Condensed', sans-serif;
+    color: var(--red);
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 </style>
 </head>
 <body>
 <div class="wrapper">
 
-  <hr class="rule-top">
-  <p class="label">Vernissage — 26.03.2026</p>
-
-  <div class="title-block">
-    <h1><span>Bla</span>-Bla</h1>
-    <p class="artist">Julien Barriol</p>
+  <div class="galerie-header">
+    <span class="presente-tag">Présente</span>
+    <span class="galerie-name">Galerie Cilas</span>
   </div>
 
-  <div class="info">
-    <div class="info-item">
-      <p class="info-key">Date</p>
-      <p class="info-val">Jeudi<br>26 mars 2026</p>
+  <div class="title-box">
+    <h1>Bla–Bla</h1>
+  </div>
+
+  <p class="artist">Julien Barriol</p>
+
+  <hr class="divider">
+
+  <div class="info-block">
+    <div class="info-row">
+      <span class="info-type">Vernissage</span>
+      <span class="info-date">Jeudi 26 Mars</span>
+      <span class="info-sub">À partir de 18h00</span>
     </div>
-    <div class="info-item">
-      <p class="info-key">Heure</p>
-      <p class="info-val">18h00<br>— 21h00</p>
+
+    <hr class="info-divider">
+
+    <div class="info-row">
+      <span class="info-type">Finissage</span>
+      <span class="info-date">Jeudi 23 Avril</span>
+      <span class="info-sub">À partir de 18h00</span>
     </div>
-    <div class="info-item" style="border-top:1px solid var(--border); padding-top:0.8rem;">
-      <p class="info-key">Lieu</p>
-      <p class="info-val">Galerie Cilas</p>
+
+    <hr class="info-divider">
+
+    <div class="info-row">
+      <span class="info-type">Lieu</span>
+      <span class="info-sub" style="font-size:0.95rem; color: var(--black); font-weight:700; line-height:1.5;">
+        3 Rue du Lantissargues<br>34000 Montpellier
+      </span>
     </div>
-    <div class="info-item" style="border-top:1px solid var(--border); padding-top:0.8rem; padding-left:1rem;">
-      <p class="info-key">Adresse</p>
-      <p class="info-val">3 Rue du Lantissargues<br>34000 Montpellier</p>
-    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="map-wrapper">
+    <iframe
+      src="https://maps.google.com/maps?q=3+Rue+du+Lantissargues,+34000+Montpellier,+France&output=embed&z=16"
+      allowfullscreen
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <a class="map-link"
+       href="https://share.google/jwH7Y0leAnSDzjRmf"
+       target="_blank">
+      <span>Ouvrir dans Google Maps</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+    </a>
   </div>
 
   <p class="cta-label">Ajouter à mon agenda</p>
 
   <div class="buttons">
 
-    <a class="btn btn-apple"
-       href="webcal://drive.google.com/uc?export=download&id=1tkuH64gsUZgP79HWAgwSZZ5-F1xu048B">
+    <!-- Apple Calendar : génère le .ics en JS, iOS l'ouvre directement dans Calendar -->
+    <button class="btn btn-apple" onclick="downloadICS()">
       <span>Apple Calendar</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <rect x="3" y="4" width="18" height="18" rx="2"/>
         <path d="M16 2v4M8 2v4M3 10h18"/>
       </svg>
-    </a>
+    </button>
 
     <a class="btn btn-google"
        href="https://calendar.google.com/calendar/r/eventedit?text=Vernissage+Julien+Barriol+%22BLA-BLA%22+Galerie+Cilas&dates=20260326T170000Z/20260326T200000Z&location=3+Rue+du+Lantissargues+34000+Montpellier&details=contact@galerie-cilas.com">
       <span>Google Calendar</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <rect x="3" y="4" width="18" height="18" rx="2"/>
         <path d="M16 2v4M8 2v4M3 10h18"/>
       </svg>
@@ -268,9 +357,36 @@
 
   </div>
 
-  <p class="footer">contact@galerie-cilas.com</p>
-  <hr class="rule-bottom">
+  <div class="footer">
+    <span class="footer-text">contact@galerie-cilas.com</span>
+    <span class="footer-red">Galerie Cilas</span>
+  </div>
 
 </div>
+
+<script>
+function downloadICS() {
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Galerie Cilas//BLA-BLA//FR',
+    'BEGIN:VEVENT',
+    'SUMMARY:Vernissage Julien Barriol "BLA-BLA" Galerie Cilas',
+    'DTSTART:20260326T170000Z',
+    'DTEND:20260326T200000Z',
+    'LOCATION:3 Rue du Lantissargues\\, 34000 Montpellier',
+    'DESCRIPTION:contact@galerie-cilas.com',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+
+  // iOS Safari : naviguer vers le blob ouvre Calendar directement
+  window.location.href = url;
+}
+</script>
+
 </body>
 </html>
