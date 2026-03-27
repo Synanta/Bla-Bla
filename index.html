@@ -42,6 +42,7 @@
     to   { opacity: 1; transform: translateY(0); }
   }
 
+  /* HEADER */
   .galerie-header {
     display: flex;
     align-items: center;
@@ -69,6 +70,7 @@
     color: var(--red);
   }
 
+  /* TITLE */
   .title-box {
     border: 4px solid var(--red);
     padding: 0.6rem 1rem;
@@ -101,6 +103,7 @@
     margin-bottom: 1.4rem;
   }
 
+  /* INFO */
   .info-block { margin-bottom: 2rem; }
 
   .info-row {
@@ -175,13 +178,9 @@
   }
 
   .map-link:hover { background: #333; }
+  .map-link svg { width: 14px; height: 14px; }
 
-  .map-link svg {
-    width: 14px;
-    height: 14px;
-  }
-
-  /* BUTTONS */
+  /* CALENDAR BUTTONS */
   .cta-label {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 0.65rem;
@@ -196,6 +195,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
+    margin-bottom: 2rem;
   }
 
   .btn {
@@ -211,9 +211,6 @@
     text-transform: uppercase;
     cursor: pointer;
     transition: all 0.18s ease;
-    border: none;
-    width: 100%;
-    text-align: left;
   }
 
   .btn-apple {
@@ -238,14 +235,69 @@
     color: var(--white);
   }
 
-  .btn svg {
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
+  .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* REEL EMBED */
+  .reel-section {
+    margin-bottom: 2rem;
   }
 
+  .reel-section .cta-label {
+    margin-bottom: 0.8rem;
+  }
+
+  .reel-wrapper {
+    width: 100%;
+    border: 2px solid var(--black);
+    overflow: hidden;
+    background: #fafafa;
+  }
+
+  /* Instagram embed override */
+  .reel-wrapper .instagram-media {
+    margin: 0 !important;
+    min-width: 100% !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* INSTAGRAM LINKS */
+  .insta-section {
+    margin-bottom: 2rem;
+  }
+
+  .insta-row {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .insta-link {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.7rem 0.5rem;
+    border: 1.5px solid #ddd;
+    color: var(--black);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    transition: all 0.15s;
+  }
+
+  .insta-link:hover {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .insta-link svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* FOOTER */
   .footer {
-    margin-top: 2rem;
     border-top: 2px solid var(--black);
     padding-top: 0.8rem;
     display: flex;
@@ -270,75 +322,42 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
-
-  .insta-row {
-    margin-top: 1.5rem;
-    border-top: 1px solid #ddd;
-    padding-top: 1rem;
-    display: flex;
-    gap: 0.8rem;
-    flex-wrap: wrap;
-  }
-
-  .insta-link {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--black);
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-
-  .insta-link:hover { color: var(--red); }
-
-  .insta-link svg {
-    width: 15px;
-    height: 15px;
-    flex-shrink: 0;
-  }
 </style>
 </head>
 <body>
 <div class="wrapper">
 
+  <!-- HEADER -->
   <div class="galerie-header">
     <span class="presente-tag">Présente</span>
     <span class="galerie-name">Galerie Cilas</span>
   </div>
 
+  <!-- TITLE -->
   <div class="title-box">
     <h1>Bla–Bla</h1>
   </div>
-
   <p class="artist">Julien Barriol</p>
 
   <hr class="divider">
 
+  <!-- INFOS -->
   <div class="info-block">
     <div class="info-row">
       <span class="info-type">Vernissage</span>
       <span class="info-date">Jeudi 26 Mars</span>
       <span class="info-sub">À partir de 18h00</span>
     </div>
-
     <hr class="info-divider">
-
     <div class="info-row">
       <span class="info-type">Finissage</span>
       <span class="info-date">Jeudi 23 Avril</span>
       <span class="info-sub">À partir de 18h00</span>
     </div>
-
     <hr class="info-divider">
-
     <div class="info-row">
       <span class="info-type">Lieu</span>
-      <span class="info-sub" style="font-size:0.95rem; color: var(--black); font-weight:700; line-height:1.5;">
+      <span class="info-sub" style="font-size:0.95rem; color:var(--black); font-weight:700; line-height:1.5;">
         3 Rue du Lantissargues<br>34000 Montpellier
       </span>
     </div>
@@ -348,13 +367,9 @@
   <div class="map-wrapper">
     <iframe
       src="https://maps.google.com/maps?q=3+Rue+du+Lantissargues,+34000+Montpellier,+France&output=embed&z=16"
-      allowfullscreen
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade">
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
     </iframe>
-    <a class="map-link"
-       href="https://share.google/jwH7Y0leAnSDzjRmf"
-       target="_blank">
+    <a class="map-link" href="https://share.google/jwH7Y0leAnSDzjRmf" target="_blank">
       <span>Ouvrir dans Google Maps</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
@@ -364,10 +379,9 @@
     </a>
   </div>
 
+  <!-- CALENDAR -->
   <p class="cta-label">Ajouter à mon agenda</p>
-
   <div class="buttons">
-
     <a class="btn btn-apple"
        href="webcal://drive.google.com/uc?export=download&id=1tkuH64gsUZgP79HWAgwSZZ5-F1xu048B">
       <span>Apple Calendar</span>
@@ -376,7 +390,6 @@
         <path d="M16 2v4M8 2v4M3 10h18"/>
       </svg>
     </a>
-
     <a class="btn btn-google"
        href="https://calendar.google.com/calendar/r/eventedit?text=Vernissage+Julien+Barriol+%22BLA-BLA%22+Galerie+Cilas&dates=20260326T170000Z/20260326T200000Z&location=3+Rue+du+Lantissargues+34000+Montpellier&details=contact@galerie-cilas.com">
       <span>Google Calendar</span>
@@ -385,28 +398,44 @@
         <path d="M16 2v4M8 2v4M3 10h18"/>
       </svg>
     </a>
-
   </div>
 
-  <div class="insta-row">
-    <a class="insta-link" href="https://www.instagram.com/galeriecilas/" target="_blank">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <rect x="2" y="2" width="20" height="20" rx="5"/>
-        <circle cx="12" cy="12" r="5"/>
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-      </svg>
-      @galeriecilas
-    </a>
-    <a class="insta-link" href="https://www.instagram.com/julien_barriol/" target="_blank">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <rect x="2" y="2" width="20" height="20" rx="5"/>
-        <circle cx="12" cy="12" r="5"/>
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-      </svg>
-      @julien_barriol
-    </a>
+  <!-- REEL INSTAGRAM -->
+  <div class="reel-section">
+    <p class="cta-label">En ce moment</p>
+    <div class="reel-wrapper">
+      <blockquote class="instagram-media"
+        data-instgrm-captioned
+        data-instgrm-permalink="https://www.instagram.com/reel/DVWXSqGCGPF/"
+        data-instgrm-version="14">
+      </blockquote>
+    </div>
   </div>
 
+  <!-- INSTAGRAM LINKS -->
+  <div class="insta-section">
+    <p class="cta-label">Suivre</p>
+    <div class="insta-row">
+      <a class="insta-link" href="https://www.instagram.com/galeriecilas/" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="5"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        @galeriecilas
+      </a>
+      <a class="insta-link" href="https://www.instagram.com/julien_barriol/" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <circle cx="12" cy="12" r="5"/>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        @julien_barriol
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
   <div class="footer">
     <span class="footer-text">contact@galerie-cilas.com</span>
     <span class="footer-red">Galerie Cilas</span>
@@ -414,20 +443,8 @@
 
 </div>
 
-<script>
-function downloadICS() {
-  const ics = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Galerie Cilas//BLA-BLA//FR',
-    'BEGIN:VEVENT',
-    'SUMMARY:Vernissage Julien Barriol "BLA-BLA" Galerie Cilas',
-    'DTSTART:20260326T170000Z',
-    'DTEND:20260326T200000Z',
-    'LOCATION:3 Rue du Lantissargues\\, 34000 Montpellier',
-    'DESCRIPTION:contact@galerie-cilas.com',
-    'END:VEVENT',
-    'END:VCALENDAR'
-  ].join('\r\n');
+<!-- Instagram embed script -->
+<script async src="//www.instagram.com/embed.js"></script>
 
-  con
+</body>
+</html>
